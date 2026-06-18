@@ -19,46 +19,37 @@ export default function Index() {
   const ANCHOR = "top-0 left-0";
 
   return (
-    <View className="flex-1 bg-white p-8 pt-20">
-      <Text className="mb-4 text-base font-bold">translate bug repro</Text>
-
-      {/* Row 1: single-axis translates — correct */}
-      <View className="mb-12">
+    <View className="flex-1 bg-white p-8 pt-20 gap-4">
+      <View className="border border-gray-400 p-3">
         <Text className="mb-2 text-sm text-gray-500">
-          Single-axis (correct): gray anchor, green = translate-x-2 (+8px right),
-          blue = translate-y-2 (+8px down)
+          Issue - child of a component with ` -translate-x-1/4 -translate-y-1/4`
+          inherits those rules and doesn't use its own{" "}
         </Text>
-        <View className="relative h-16 w-full border border-gray-200">
-          <View className={`${BOX} ${ANCHOR} bg-gray-200`} />
-          <View className={`${BOX} ${ANCHOR} translate-x-2 bg-green-500 opacity-70`} />
-          <View className={`${BOX} ${ANCHOR} translate-y-2 bg-blue-500 opacity-70`} />
-        </View>
-      </View>
-
-      {/* Row 2: combined translate — bugged */}
-      <View className="mb-12">
-        <Text className="mb-2 text-sm text-gray-500">
-          Combined (BUG): red box should be at +8px/+8px from gray anchor,
-          but is at +16px/+16px due to doubled transforms
-        </Text>
-        <View className="relative h-24 w-full border border-gray-200">
-          <View className={`${BOX} ${ANCHOR} bg-gray-200`} />
-          {/* expected position: +8px right, +8px down */}
-          <View className={`${BOX} ${ANCHOR} translate-x-2 translate-y-2 bg-red-500 opacity-70`} />
-        </View>
-      </View>
-
-      {/* Row 3: workaround using style prop */}
-      <View>
-        <Text className="mb-2 text-sm text-gray-500">
-          Workaround (correct): using style prop directly — at +8px/+8px
-        </Text>
-        <View className="relative h-16 w-full border border-gray-200">
-          <View className={`${BOX} ${ANCHOR} bg-gray-200`} />
+        <View className="w-50 h-20 border border-red-500">
           <View
-            className={`${BOX} ${ANCHOR} bg-purple-500 opacity-70`}
-            style={{ transform: [{ translateX: 8 }, { translateY: 8 }] }}
-          />
+            className={`absolute left-1/2 top-1/2 -translate-x-1/4 -translate-y-1/4 w-10 h-10 bg-yellow-500`}
+          >
+            <View className="w-5 h-5 bg-blue-500 translate-x-20 translate-y-10" />
+          </View>
+        </View>
+      </View>
+
+      <View className="border border-gray-400 p-3">
+        <Text className="mb-2 text-sm text-gray-500">
+          How it should be working (using `style` prop)
+        </Text>
+        <View className="w-50 h-20 border border-red-500">
+          <View
+            className={`absolute left-1/2 top-1/2 w-10 h-10 bg-yellow-500`}
+            style={{
+              transform: [{ translateX: "-50%" }, { translateY: "-50%" }],
+            }}
+          >
+            <View
+              className="w-5 h-5 bg-blue-500"
+              style={{ transform: [{ translateX: 80 }, { translateY: 40 }] }}
+            />
+          </View>
         </View>
       </View>
     </View>
